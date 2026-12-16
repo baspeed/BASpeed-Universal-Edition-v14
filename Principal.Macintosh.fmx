@@ -1,8 +1,9 @@
-inherited Form4_Macintosh: TForm4_Macintosh
+﻿inherited Form4_Macintosh: TForm4_Macintosh
   DesignerMasterStyle = 0
   inherited ToolBar1: TToolBar
     inherited Image1: TImage
-      MultiResBitmap.Width = 48
+      MultiResBitmap.Height = 100
+      MultiResBitmap.Width = 100
       inherited Label1: TLabel
         TextSettings.Font.StyleExt = {00070000000000000004000000}
       end
@@ -13,35 +14,39 @@ inherited Form4_Macintosh: TForm4_Macintosh
       inherited GroupBox1: TGroupBox
         inherited Label2: TLabel
           TextSettings.Font.StyleExt = {00070000000000000004000000}
+          TabOrder = 37
         end
         inherited ComboEdit1: TComboEdit
+          TabOrder = 38
           TextSettings.Font.StyleExt = {00070000000000000004000000}
         end
         inherited Label3: TLabel
+          Margins.Bottom = 10.000000000000000000
           TextSettings.Font.StyleExt = {00070000000000000004000000}
         end
         inherited Label4: TLabel
-          Position.Y = 148.000000000000000000
+          Position.Y = 178.000000000000000000
           Size.Height = 18.000000000000000000
           TextSettings.Font.StyleExt = {00070000000000000004000000}
+          TabOrder = 40
         end
         inherited NumberBox1: TNumberBox
           TextSettings.Font.StyleExt = {00070000000000000004000000}
-          Position.Y = 106.000000000000000000
+          Position.Y = 136.000000000000000000
         end
         inherited Label5: TLabel
-          Position.Y = 218.000000000000000000
+          Position.Y = 248.000000000000000000
           Size.Height = 18.000000000000000000
           TextSettings.Font.StyleExt = {00070000000000000004000000}
-          TabOrder = 37
+          TabOrder = 39
         end
         inherited NumberBox2: TNumberBox
-          TabOrder = 40
+          TabOrder = 41
           TextSettings.Font.StyleExt = {00070000000000000004000000}
-          Position.Y = 176.000000000000000000
+          Position.Y = 206.000000000000000000
         end
         inherited Label6: TLabel
-          Position.Y = 256.000000000000000000
+          Position.Y = 286.000000000000000000
           Size.Height = 18.000000000000000000
           TextSettings.Font.StyleExt = {00070000000000000004000000}
           TabOrder = 42
@@ -49,7 +54,7 @@ inherited Form4_Macintosh: TForm4_Macintosh
         inherited ComboEdit2: TComboEdit
           TabOrder = 44
           TextSettings.Font.StyleExt = {00070000000000000004000000}
-          Position.Y = 284.000000000000000000
+          Position.Y = 314.000000000000000000
         end
       end
       inherited Button1: TButton
@@ -62,7 +67,7 @@ inherited Form4_Macintosh: TForm4_Macintosh
     end
   end
   inherited Panel2: TPanel
-    inherited Rectangle2: TRectangle
+    inherited Ü: TRectangle
       inherited JaugeCir1: TJaugeCir
         inherited Label7: TLabel
           TextSettings.Font.StyleExt = {00070000000000000004000000}
@@ -72,9 +77,6 @@ inherited Form4_Macintosh: TForm4_Macintosh
         TextSettings.Font.StyleExt = {00070000000000000004000000}
         Position.Y = 339.000000000000000000
         Margins.Top = 5.000000000000000000
-      end
-      inherited Button2: TButton
-        TextSettings.Font.StyleExt = {00070000000000000004000000}
       end
       inherited JaugeRect1: TJaugeRect
         Margins.Top = 5.000000000000000000
@@ -86,21 +88,99 @@ inherited Form4_Macintosh: TForm4_Macintosh
       inherited Label9: TLabel
         Margins.Top = 5.000000000000000000
         Position.Y = 311.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
       end
       inherited Label10: TLabel
         Position.Y = 371.000000000000000000
       end
       inherited ProgressBar1: TProgressBar
-        Margins.Top = 10.000000000000000000
-        Position.Y = 477.000000000000000000
+        Position.Y = 480.000000000000000000
         Size.Height = 8.000000000000000000
         Value = 60.000000000000000000
       end
+      inherited Button5: TButton
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+      end
+      inherited Button2: TButton
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+      end
       inherited Label11: TLabel
-        AutoSize = True
-        Position.Y = 449.000000000000000000
+        Position.Y = 458.000000000000000000
+        Size.Height = 17.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+      end
+    end
+  end
+  inherited Panel3: TPanel
+    inherited Rectangle3: TRectangle
+      inherited Button3: TButton
+        Align = Horizontal
+        Margins.Left = 10.000000000000000000
+        Margins.Right = 10.000000000000000000
+        Position.X = 10.000000000000000000
+        Size.Width = 392.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+      end
+      inherited Button4: TButton
+        Align = Horizontal
+        Margins.Left = 10.000000000000000000
+        Margins.Right = 10.000000000000000000
+        Position.X = 10.000000000000000000
+        Size.Width = 392.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+        inherited Image5: TImage
+          MultiResBitmap.Height = 48
+          MultiResBitmap.Width = 48
+        end
+      end
+    end
+    inherited Image4: TImage
+      MultiResBitmap.Height = 756
+      MultiResBitmap.Width = 1344
+      Align = Horizontal
+      Margins.Left = 10.000000000000000000
+      Margins.Right = 10.000000000000000000
+      Position.X = 10.000000000000000000
+      Size.Width = 392.000000000000000000
+    end
+  end
+  inherited Panel4: TPanel
+    inherited Rectangle2: TRectangle
+      inherited Button6: TButton
+        Margins.Right = 10.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+      end
+      inherited Button7: TButton
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+      end
+      inherited Edit1: TEdit
+        Position.Y = 38.000000000000000000
+      end
+      inherited Label12: TLabel
         Size.Height = 18.000000000000000000
         TextSettings.Font.StyleExt = {00070000000000000004000000}
+      end
+      inherited Label13: TLabel
+        Position.Y = 73.000000000000000000
+        Size.Height = 18.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+      end
+      inherited NumberBox3: TNumberBox
+        Position.Y = 101.000000000000000000
+      end
+      inherited StringGrid1: TStringGrid
+        Margins.Bottom = 10.000000000000000000
+        Position.Y = 143.000000000000000000
+        Viewport.Width = 392.000000000000000000
+        Viewport.Height = 351.000000000000000000
+        inherited StringColumn1: TStringColumn
+          HeaderSettings.TextSettings.Font.StyleExt = {00070000000000000004000000}
+          Size.Width = 250.000000000000000000
+        end
+        inherited StringColumn2: TStringColumn
+          HeaderSettings.TextSettings.Font.StyleExt = {00070000000000000004000000}
+          Size.Width = 120.000000000000000000
+        end
       end
     end
   end

@@ -3,7 +3,8 @@ program BASpeed;
 uses
   System.StartUpCopy,
   FMX.Forms,
-  Principal in 'Principal.pas' {Form4};
+  Principal in 'Principal.pas' {Form4},
+  uPingTest in 'uPingTest.pas';
 
 {$R *.res}
 

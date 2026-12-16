@@ -1,14 +1,14 @@
 //
 // ------------------------------------------------------------------
 // - Código fuente de BASpeed Universal Edition v14                 -
-// - Versión actual 2026.2.20.870 prebeta                           -
+// - Versión actual 14.0.2286 beta                                  -
 // - Creado por José Ignacio Legido (djnacho de bandaancha.eu)      -
 // -                                                                -
 // - Colaboradores:                                                 -
 // - Usuario MaXiMu de bandaancha.eu (Carlos Estrague)              -
 // -                                                                -
-// - Fecha del proyecto: 28/12/2025 - 22:07                         -
-// - Fecha versión actual: 28/02/2026 - 01:29                       -
+// - Fecha del proyecto: 28-12-2025 / 22:07                         -
+// - Fecha versión actual: 16-12-2026 / 01:09                       -
 // -                                                                -
 // - Creado para la comunidad de usuarios de bandaancha.eu y para   -
 // - toda la comunidad de internet en general                       -
@@ -30,9 +30,11 @@ uses
   FMX.Controls.Presentation, FMX.StdCtrls, FMX.Objects, FMX.Edit,
   FMX.ComboEdit, FMX.EditBox, FMX.NumberBox, JaugeCir, System.IOUtils,
   Affichage7Seg, JaugeRect, IdSSLOpenSSLHeaders, IdHTTP, IdIOHandler,
-  IdIOHandlerStack, IdSSLOpenSSL, IdComponent,
+  IdIOHandlerStack, IdSSLOpenSSL, IdComponent, IdSSL,
   FMX.DialogService.Async, FMX.ImgList, System.ImageList, FMX.Controls,
-  FMX.Platform;
+  FMX.Platform, IdFTP, IdExplicitTLSClientServerBase, IdBaseComponent,
+  IdFTPCommon, System.Rtti, FMX.Grid.Style, FMX.Grid, FMX.ScrollBox,
+  System.Threading, uPingTest;
 
 // Ventana principal de la aplicación
 
@@ -55,26 +57,53 @@ type
     Image2: TImage;                            // Imagen para el OK (o Aceptar)
     Panel1: TPanel;                            // Panel donde se incrustan los componentes de las opciones de conexión del usuario
     Rectangle1: TRectangle;                    // Rectángulo que ocupa todo el espacio del panel y que sirve para darle color de fondo al panel (opciones de conexión)
-    Panel2: TPanel;                            // Panel donde se incrustan los componentes del test de velocidad
-    Rectangle2: TRectangle;                    // Rectángulo que ocupa todo el espacio del panel y que sirve para darle color de fondo al panel (test de velocidad)
+    Panel2: TPanel;
+    Ü: TRectangle;                    // Rectángulo que ocupa todo el espacio del panel y que sirve para darle color de fondo al panel (test de velocidad)
     JaugeCir1: TJaugeCir;                      // Medidor analógico semicircular para la velocidad de la conexión
     Label7: TLabel;                            // Título de megabits/s dentro del indicador analógico de velocidad
     Affichage7Seg1: TAffichage7Seg;            // Medidor digital de la velocidad de la conexión
-    ComboEdit3: TComboEdit;                    // Grupo de selección del test de velocidad de descarga
-    Button2: TButton;                          // Botón de inicio / cancelación del test de velocidad
+    ComboEdit3: TComboEdit;                          // Botón de inicio / cancelación del test de velocidad
     JaugeRect1: TJaugeRect;                    // Medidor analógico del porcentage de utilización de la conexíón durante el test de descarga
     Timer1: TTimer;                            // Temporizador para mostrar los datos del test de velocidad cada 250 milisegundos
     Label8: TLabel;                            // Título mostrado encima del medidor digital de velocidad
     Label9: TLabel;                            // Título mostrado encima del grupo de opciones de selección del test de velocidad de descarga
     Label10: TLabel;                           // Título mostrado encima del medidor analógico del porcentage de utilización de la conexión durante el test de descarga
     ProgressBar1: TProgressBar;                // Barra de progreso que muestra el avance del test de velocidad
-    Label11: TLabel;                           // Título mostrado encima de la barra de progreso de avance del test de velocidad
-    Glyph1: TGlyph;                            // Imagen que se muestra en el botón de Comenzar / Cancelar el test de velocidad
-    ImageList1: TImageList;                    // Lista de imagenes diversas que se utilizan para el botón de Comenzar / Cancelar el test de velocidad y para funciones diversas futuras
-    procedure FormCreate(Sender: TObject);     // Rutina que se ejecuta antes de mostrar la ventana principal de la aplicación
-    procedure Button1Click(Sender: TObject);   // Rutina que se ejecuta al pulsar el botón de aceptar los parámetros de la conexión del usuario
-    procedure Button2Click(Sender: TObject);   // Rutina que se ejecuta al pulsar el botón de Comenzar / Cancelar el test de velocidad
-    procedure Timer1Timer(Sender: TObject);    // Rutina del temporizador que se ejecuta cada 250 milisegundos
+    Label11: TLabel;                            // Imagen que se muestra en el botón de Comenzar / Cancelar el test de velocidad
+    ImageList1: TImageList;                     // Lista con imagenes que se usan dentro de la aplicación
+    Panel3: TPanel;                             // Panel para la ventana principal de la aplicación
+    Rectangle3: TRectangle;                     // Rectángulo que enmarca toda la ventana principal
+    Button3: TButton;                           // Botón de iniciar test de velocidad
+    Button4: TButton;                           // Botón de iniciar test de ping
+    Image3: TImage;                             // Imagen que contiene el logo de la aplicación
+    Image4: TImage;                             // Imagen para el botón de test de velocidad
+    Image5: TImage;                             // Imagen para el botón de test de ping
+    Button5: TButton;                           // Botón para iniciar test de velocidad
+    Glyph2: TGlyph;                             // Imagen para el botón de iniciar test de velocidad
+    Button2: TButton;                           // Botón atrás del test de velocidad
+    Glyph1: TGlyph;                             // Imagen para el botón atrás del test de velocidad
+    Panel4: TPanel;                             // Panel para el test de ping
+    Rectangle2: TRectangle;                     // Rectángulo que ocupa toda la pantalla del test de ping
+    Button6: TButton;                           // Botón iniciar test de ping
+    Button7: TButton;                           // Botón atrás de test de ping
+    Glyph3: TGlyph;                             // Imagen del botón iniciar test de ping
+    Glyph4: TGlyph;                             // Imagen del botón atrás del test de ping
+    Edit1: TEdit;                               // Control de edición de texto para introducir el servidor
+    Label12: TLabel;                            // Label que identifica el control de edición
+    Label13: TLabel;                            // Label que identifica el control numérico
+    NumberBox3: TNumberBox;                     // Control numérico que indica el número de pings al test de ping
+    StringGrid1: TStringGrid;                   // Tabla de strings para mostrar los datos del test de ping
+    StringColumn1: TStringColumn;               // Primera columna de la tabla del test de ping (IP del servidor)
+    StringColumn2: TStringColumn;               // Segunda columna de la tabla del test de ping (milisegundos del ping)
+    procedure FormCreate(Sender: TObject);      // Rutina que se ejecuta antes de mostrar la ventana principal de la aplicación
+    procedure Button1Click(Sender: TObject);    // Rutina que se ejecuta al pulsar el botón de aceptar los parámetros de la conexión del usuario
+    procedure Button5Click(Sender: TObject);    // Rutina que se ejecuta al pulsar el botón de Comenzar / Cancelar el test de velocidad
+    procedure Timer1Timer(Sender: TObject);     // Temporizador del test de velocidad
+    procedure Button3Click(Sender: TObject);    // Eventos de los distintos botones de la aplicación
+    procedure Button2Click(Sender: TObject);
+    procedure Button4Click(Sender: TObject);
+    procedure Button7Click(Sender: TObject);
+    procedure Button6Click(Sender: TObject);
   private
     { Private declarations }
   public
@@ -89,7 +118,7 @@ type
               TInicial      : UInt64;                        // Tiempo inicial en el que se inicia el test de velocidad
               TFinal        : UInt64;                        // Tiempo final en el que finaliza el test de velocidad
               TTotal        : UInt64;                        // Tiempo total (duración) del test  de velocidad
-              Velocidad     : UInt64;                        // Velocidad medida por el test de velocidad
+              Velocidad     : UInt64;                        // Velocidad medida por el test de velocidad de descarga
               TamArchivo    : UInt64;                        // Tamaño del archivo del test de velocidad
               TPCDescargado : UInt64;                        // Tanto por ciento (TPC) descargado del archivo usado en el test de velocidad
 
@@ -116,6 +145,8 @@ var
   VMax: UInt64;                          // Variable que va guardando la velocidad máxima del test de velocidad
   VMedia: UInt64;                        // Variable que guarda la suma de todas las velocidades medias del test
   contadortests: UInt32;                 // Contador que guarda el número de veces que se muestra la velocidad media del test
+  Ping: TPingTester;                     // Objeto con el que se pueden realizar los tests de ping
+  contadorpings: integer;                // Variable con la que sabemos exactamente en cual de los pings nos encontramos
 
 
 implementation
@@ -186,9 +217,6 @@ end;
 
 procedure TDescarga.Execute;
 
-var
-   contador: Integer;       // Contador intentos de conexión al archivo del servidor
-
 begin
      Velocidad:=0;          // Se establece la velocidad a 0 al inicio del test
      Download:=TIdHTTP.Create; // Crea el objeto que permite acceder al protocolo HTTP
@@ -207,15 +235,14 @@ begin
           0 : Enlace:='https://testvelocidad.eu/speed-test/download.bin';
           1 : Enlace:='https://es.download.nvidia.com/Windows/581.80/581.80-desktop-win10-win11-64bit-international-dch-whql.exe';
           2 : Enlace:='http://ipv4.download.thinkbroadband.com/1GB.zip';
-          3 : Enlace:='https://gra.proof.ovh.net/files/1Gb.dat';
+          3 : Enlace:='https://pub-821312cfd07a4061bf7b99c1f23ed29b.r2.dev/3dicons-png-dynamic-1.0.0.zip';
           4 : Enlace:='https://mad.download.datapacket.com/1000mb.bin';
-          5 : Enlace:='http://212.183.159.230/1GB.zip';
+          5 : Enlace:='https://lon.download.datapacket.com/1000mb.bin';
           6 : Enlace:='https://lon.speedtest.clouvider.net/1g.bin';
      end;
      Download.Head(Enlace);                                        // Descarga la cabecera (información) del enlace seleccionado
      TamArchivo:=Download.Response.ContentLength;                  // Establece que el tamaño del archivo es el valor devuelto por el servidor en ContentLength
-     TInicial:=GetTickCount64;                                     // Establece el tiempo inicial en el que se inicia el test de velocidad (número de milisegundos desde que el sistema se inició por última vez)
-     contador:=1;                                                  // Establece el contador de intentos de conexión a 1
+     TInicial:=GetTickCount64;                                     // Establece el contador de intentos de conexión a 1
      try
         Download.Get(Enlace,Memoria);                        // Intenta descarga el archivo
      except
@@ -269,50 +296,108 @@ begin
      configuracion.SaveToFile(ruta);   // Graba el archivo de configuración en el equipo
      configuracion.Free;     // Libera la memoria dedicada los datos de la conexión del usuario
      Panel1.Visible:=False;  // El panel 1 (opciones de la conexión) se oculta
-     Panel2.Visible:=True;   // El panel 2 (test de descarga) se hace visible
+     Panel2.Visible:=False;   // El panel 2 (test de descarga) se oculta
+     Panel3.Visible:=True;    // El panel 3 (ventana principal) se hace visible
 end;
 
 // Rutina que activa el test de velocidad al dar el botón de comenzar test de velocidad
 
-procedure TForm4.Button2Click(Sender: TObject);
+procedure TForm4.Button5Click(Sender: TObject);
 
 var
    contador: Integer;                 // Contador de hilos de ejecución
+   SharedStream: TMemoryStream;
+   TestFileSize: Integer;
 
 begin
-     // Primero se comprueba si hay algún test de velocidad activo. Para ello se comprueba si alguna de las variables de la matriz del test
-     // de velocidad tiene asignada una zona de memoria (lo cual indica que ese hilo en concreto está activo). Si hay alguno activo se desconecta
-     // cualquier transferencia y se termina el hilo de ejecución (se cancela el test de velocidad)
+     case ComboEdit3.ItemIndex of
+          0..6: begin
+                     // Primero se comprueba si hay algún test de velocidad activo. Para ello se comprueba si alguna de las variables de la matriz del test
+                     // de velocidad tiene asignada una zona de memoria (lo cual indica que ese hilo en concreto está activo). Si hay alguno activo se desconecta
+                     // cualquier transferencia y se termina el hilo de ejecución (se cancela el test de velocidad)
 
-     // Si alguno de los hilos de ejecución aún está activo
-     if Assigned(test[1]) or Assigned(test[2]) or Assigned(test[3]) or Assigned(test[4]) or Assigned(test[5]) or Assigned(test[6]) then
+                     // Si alguno de los hilos de ejecución aún está activo
+                     if Assigned(test[1]) or Assigned(test[2]) or Assigned(test[3]) or Assigned(test[4]) or Assigned(test[5]) or Assigned(test[6]) then
+                        begin
+                             // Comprueba cada hilo de ejecución
+                             for contador := 1 to 6 do
+                             // Si aún está activo
+                             if Assigned(test[contador]) then
+                                begin
+                                     test[contador].Terminate;          // Termina la ejecución del hilo
+                                end;
+                        end
+                     else
+                         // En caso de no tener ningún hilo de ejecución activo, se activan todos los hilos de ejecución y se da comienzo al test de velocidad
+                         begin
+                              conexionmax:=0;   // Se establece el porcentaje máximo de utilización de la conexión a 0
+                              Glyph2.ImageIndex:=1;   // El icono que aparece en el botón es el de cancelar el test
+                              Button5.Text:='            Cancelar test';     // Se cambia el mensaje del botón a Cancelar test de velocidad
+                              MaxTPC:=Trunc(NumberBox1.Value);                // El máximo valor para calcular el porcentaje de utilización de conexión es el valor de la velocidad de descarga de la conexión
+                              Timer1.Enabled:=True;                           // Se activa el temporizador para empezar a mostrar los datos
+                              VMax:=0;                                        // La velocidad máxima del test se pone a 0
+                              VMedia:=0;                                      // La velocidad media del test se pone a 0
+                              contadortests:=0;                               // El contador de veces que se muestra la velocidad media se pone a 0
+                              // Activa todos los hilos de ejecución
+                              for contador := 1 to NUMHILOS do
+                                  begin
+                                       test[contador]:=TDescarga.Create(True); // Crea el hilo de ejecución en modo de espera
+                                       test[contador].Start;                   // Inicia el hilo de ejecución (método Execute de TDescarga)
+                                  end;
+                         end;
+                end;
+     end;
+end;
+
+procedure TForm4.Button6Click(Sender: TObject);
+
+var
+   contador: Integer;                 // Contador de filas
+
+begin
+     If (Ping.IsRunning=False) then   // Si el test de ping no se está ejecutando en ese momento
         begin
-             // Comprueba cada hilo de ejecución
-             for contador := 1 to 6 do
-                 // Si aún está activo
-                 if Assigned(test[contador]) then
-                    begin
-                         test[contador].Terminate;          // Termina la ejecución del hilo
-                    end;
+             if (Edit1.Text<>'') then    // Si la dirección del servidor o la IP no está vacia
+                begin
+                     Button6.Text:='Cancelar Test';    // Cambia el texto del botón de comenzar test
+                     Glyph3.ImageIndex:=1;             // Cambia la imagen del botón de comenzar test
+                end;
+             contador:=0;                      // Inicializa el contador de filas
+             contadorpings:=0;                 // Inicializa el contador de pings
+             while (contador<30) do            // Si el contador de filas es menor de 30
+                   begin
+                        StringGrid1.Cells[0,contador]:='';       // En el recuadro de la primera columna, fila definida por contador, se pone la cadena como vacia
+                        StringGrid1.Cells[1,contador]:='';       // En el recuadro de la segunda columna, fila definida por contador, se pone la cadena como vacia
+                        Inc(contador);                           // Incrementa el contador de filas
+                   end;
+             Ping.Start(Edit1.Text,Round(NumberBox3.Value));     // Inicia test de ping
         end
      else
-         // En caso de no tener ningún hilo de ejecución activo, se activan todos los hilos de ejecución y se da comienzo al test de velocidad
-         begin
-              conexionmax:=0;   // Se establece el porcentaje máximo de utilización de la conexión a 0
-              Glyph1.ImageIndex:=1;   // El icono que aparece en el botón es el de cancelar el test
-              Button2.Text:='Cancelar test de velocidad';     // Se cambia el mensaje del botón a Cancelar test de velocidad
-              MaxTPC:=Trunc(NumberBox1.Value);                // El máximo valor para calcular el porcentaje de utilización de conexión es el valor de la velocidad de descarga de la conexión
-              Timer1.Enabled:=True;                           // Se activa el temporizador para empezar a mostrar los datos
-              VMax:=0;                                        // La velocidad máxima del test se pone a 0
-              VMedia:=0;                                      // La velocidad media del test se pone a 0
-              contadortests:=0;                               // El contador de veces que se muestra la velocidad media se pone a 0
-              // Activa todos los hilos de ejecución
-              for contador := 1 to NUMHILOS do
-                  begin
-                       test[contador]:=TDescarga.Create(True); // Crea el hilo de ejecución en modo de espera
-                       test[contador].Start;                   // Inicia el hilo de ejecución (método Execute de TDescarga)
-                  end;
-         end;
+         Ping.Cancel;                                            // Si se estaba ejecutando un test de ping, entonces se cancela
+end;
+
+procedure TForm4.Button7Click(Sender: TObject);
+begin
+     Panel4.Visible:=False;
+     Panel3.Visible:=True;
+end;
+
+procedure TForm4.Button2Click(Sender: TObject);
+begin
+     Panel2.Visible:=False;
+     Panel3.Visible:=True;
+end;
+
+procedure TForm4.Button3Click(Sender: TObject);
+begin
+  Panel3.Visible:=False;
+  Panel2.Visible:=True;
+end;
+
+procedure TForm4.Button4Click(Sender: TObject);
+begin
+     Panel3.Visible:=False;           // Oculta la ventana principal de BASpeed
+     Panel4.Visible:=True;            // Muestra la pantalla del test de ping
 end;
 
 // Rutina que se ejecuta cuando se crea la ventana principal de la aplicación y antes de mostrar la ventana
@@ -327,16 +412,16 @@ var
 begin
       ruta:=GetConfigPath;        // Ruta al archivo de configuración de BASpeed
       {$IFDEF LINUX}
-      version:='14.0.925';      // Obtiene la version interna del programa del ejecutable (En Linux hay que especificar literalmente el número de versión, el numero de revisión y la build)
+      version:='14.0.2248';      // Obtiene la version interna del programa del ejecutable (En Linux hay que especificar literalmente el número de versión, el numero de revisión y la build)
       {$ENDIF}
       {$IFDEF MSWINDOWS}
-      version:=GetAppVersion+'.925'; // Obtiene la version interna del programa del ejecutable (En Windows la build hay que especificarla literalmente)
+      version:=GetAppVersion+'.2248'; // Obtiene la version interna del programa del ejecutable (En Windows la build hay que especificarla literalmente)
       {$ENDIF}
       {$IFDEF MACOS}
       version:=GetAppVersion;     // Obtiene la version interna del programa del ejecutable (Mac OS X)
       {$ENDIF}
       {$IFDEF ANDROID}
-      version:=GetAppVersion;     // Obtiene la version interna del programa del ejecutable (Mac OS X)
+      version:=GetAppVersion;     // Obtiene la version interna del programa del ejecutable (Android)
       {$ENDIF}
       Label1.Text:=Label1.Text+version;
      // Si se está compilando la aplicación para Android
@@ -360,8 +445,60 @@ begin
              ComboEdit2.ItemIndex:=configuracion[3].ToInteger; // Carga el operador de la conexión
              configuracion.Free;                               // Libera la memoria asignada a la lista de cadenas de caracteres
              Panel1.Visible:=False;                            // El panel 1 (configuración de la conexión) se oculta
-             Panel2.Visible:=True;                             // El panel 2 (test de velocidad) se hace visible
-        end;
+             Panel2.Visible:=False;                             // El panel 2 (test de velocidad) se oculta
+             Panel3.Visible:=True;                              // El panel 3 (pantalla principal de la aplicación) se hace visible
+             Panel4.Visible:=False;                             // El panel 4 (test de ping) se oculta
+        end
+     else
+         begin
+              Panel1.Visible:=True;                             // El panel de opciones se hace visible
+              Panel2.Visible:=False;                            // El panel 2 (test de velocidad)se hace oculta
+              Panel3.Visible:=False;                            // El panel 3 (pantalla principal de la aplicación) se oculta
+              Panel3.Visible:=False;                            // El panel 4 (test de ping) se oculta
+         end;
+     Ping:=TPingTester.Create;                                  // Crea el objeto que permite test de pings
+     Ping.OnReply:=procedure(const R:TPingReply)                // Define lo que ocurre cada vez que se realiza un ping a un servidor
+                   begin
+                        case R.Status of
+                             psSuccess:                         // Si la respuesta es un ping con éxito
+                                       begin
+                                            StringGrid1.Cells[0,contadorpings]:=R.IP; // Se escribe la IP en la primera columna
+                                            StringGrid1.Cells[1,contadorpings]:=Round(R.TimeMs).ToString; // Se escribe el tiempo de ping (en milisegundos) en la segunda columna
+                                            Inc(contadorpings); // Incrementa el contador de pings
+                                       end;
+                             psTimeout:                         // Si la respuesta es fuera de tiempo
+                                       begin
+                                            StringGrid1.Cells[0,contadorpings]:='----'; // Se escribe '----' en la columna de las IP's
+                                            StringGrid1.Cells[1,contadorpings]:='Sin Respuesta';  // Se escribe 'Sin Respuesta' en la columna del tiempo de ping
+                                            Inc(contadorpings); // Incrementa el contador de pings
+                                       end;
+                             psUnreachable:                    // Si la respuesta es servidor inaccesible
+                                           begin
+                                                StringGrid1.Cells[0,contadorpings]:='----';   // Se escribe '----' en la columna de las IP's
+                                                StringGrid1.Cells[1,contadorpings]:='Inaccesible';  // Se escribe 'Inaccesible en la columna del tiempom de ping
+                                                Inc(contadorpings); // Incrementa el contador de pings
+                                           end;
+                        end;
+                   end;
+     Ping.OnFinished:=procedure(const S:TPingSummary)               // Si el test ha terminado (con éxito, o bien cancelado por el usuario)
+                      begin
+                           // Muestra cuadro con información para el usuario
+                           TDialogServiceAsync.MessageDialog('Test de ping finalizado'#10+
+                           'Paquetes recibidos: '+S.Received.ToString+' paquetes'+#10+
+                           'Paquetes solicitados: '+S.Requested.ToString+' paquetes'+#10+
+                           'Paquetes perdidos: '+S.Lost.ToString+' paquetes'+#10+
+                           'Porcentaje de paquetes perdidos: '+Round(S.LossPercent).ToString+'%'+#10+
+                           'Tiempo de ping mínimo: '+Round(S.MinMs).ToString+' ms'+#10+
+                           'Tiempo de ping medio: '+Round(S.AvgMs).ToString+' ms'+#10+
+                           'Tiempo de ping máximo: '+Round(S.MaxMs).ToString+' ms',TMsgDlgType.mtInformation,
+                           [TMsgDlgBtn.mbOK],TMsgDlgBtn.mbOK,0);
+                           Button6.Text:='Comenzar Test'; // Cambia texto del botón comenzar test
+                           Glyph3.ImageIndex:=3;          // Cambia imagen del botón comenzar test
+                      end;
+     StringColumn1.Width:=StringGrid1.Width-120;          // Establece el ancho de la primera columna del test de ping
+     StringColumn2.Width:=StringGrid1.Width-StringColumn1.Width-25; // Establece el ancho de la segunda columna del test de ping
+     Button6.Width:=Form4.Width-180;                                // Establece el ancho del botón comenzar test de ping
+     Button7.Width:=Form4.Width-Button6.Width-40;                   // Establece el ancho del botón atrás en el test de ping
 end;
 
 // Rutina que se ejecuta cada 250 milisegundos para mostrar al usuario la información del test de velocidad
@@ -372,6 +509,8 @@ var
    vtotal      : UInt64;             // Velocidad total suma de la velocidad alacanzada por todos los hilos de ejecución
    contador    : Integer;            // Contador de hilos de ejecución
    tpcconexion : Double;             // Tanto por ciento de utilización de la conexión
+   suma        : Double;             // Suma de los porcentajes de descarga de cada hilo
+   hilosactivos : integer;           // Número de hilos de descarga activos
 
 begin
      vtotal:=0;                      // Se asigna la velocidad total a 0
@@ -396,9 +535,26 @@ begin
      if (tpcconexion>conexionmax) then                 // Si el valor del TPC de utilización de la conexión es mayor que el valor máximo anterior
         conexionmax:=tpcconexion;                      // Entonces el valor de TPC de utilización de la conexión pasa a ser ese valor máximo
      // Se calcula el progreso del test de velocidad
-     ProgressBar1.Value:=(test[1].TPCDescargado+test[2].TPCDescargado+test[3].TPCDescargado+test[4].TPCDescargado+test[5].TPCDescargado+test[6].TPCDescargado)/6;
-     Label11.Text:='Progreso '+Round(ProgressBar1.Value).ToString+'%'; // Se muestra el progreso con un valor númerico porcentual dentro de la barra de progreso
+
+     contador:=1; // Contador de hilos de ejecución del test de velocidad = 1
+     suma:=0;     // Suma de los porcentajes de descarga totales de los 6 hilos de ejecución = 0
+     hilosactivos:=0;
+     while (contador<=6) do // Mientras el contador de hilos de ejecución no llegue a 7 (se quede como máximo a 6)
+           begin
+                if (Test[contador].Terminated=False) then    // Si el hilo de ejecución no ha finalizado
+                   begin
+                        suma:=suma+Test[contador].TPCDescargado;   // Se suma el porcentaje de descarga del hilo a la variable suma
+                        inc(hilosactivos);
+                   end
+                else
+                    suma:=suma+100;                          // Si el hilo ha terminado se suma directamente 100
+                Inc(contador);                               // Incrementa el número de hilo de ejecución
+           end;
+     suma:=suma/6;                                           // El porcentaje total corresponde a la suma de los 6 porcentajes y se devide por 6
+     ProgressBar1.Value:=suma;                               // Se traslada ese valor a la barra de progreso de porcentaje de progreso del test
+     Label11.Text:='Progreso '+Round(suma).ToString+'% Hilos: '+hilosactivos.tostring;     // Se traslada ese valor a la etiqueta que muestra el valor en pantalla
      JaugeRect1.Valeur:=tpcconexion; // Se muestra el valor del tanto por ciento de utilización de la conexión
+
      // Si todos los hilos de ejecución han terminado su tarea
      if (Test[1].Terminated=True) and (Test[2].Terminated=True) and (Test[3].Terminated=True) and (Test[4].Terminated=True) or
         (Test[5].Terminated=True) and (Test[6].Terminated=True) then
@@ -410,10 +566,10 @@ begin
              JaugeCir1.Valeur:=0;           // Indicador analógico de velocidad a 0
              JaugeRect1.Valeur:=0;          // Indicador analógico de porcentaje de utilización de la conexión a 0
              ProgressBar1.Value:=0;         // Barra de progreso del test de velocidad a 0
-             Label11.Text:='Progreso 0%';   // Inicializa de nuevo el texto dentro de la barra de progreso a 0
+             Label11.Text:='Progreso 0% - Hilos: 0';   // Inicializa de nuevo el texto dentro de la barra de progreso a 0
              Affichage7Seg1.Valeur:='00000000';           // Inicializa el indicador digital de la velocidad de conexión a 0
-             Glyph1.ImageIndex:=0;                        // El icono del botón se cambia para indicar que puede realizar otro test de velocidad
-             Button2.Text:='Comenzar test de velocidad';  // Inicializa el texto del botón a Comenzar test de velocidad
+             Glyph2.ImageIndex:=0;                        // El icono del botón se cambia para indicar que puede realizar otro test de velocidad
+             Button5.Text:='                Comenzar test';  // Inicializa el texto del botón a Comenzar test de velocidad
              // Muestra en pantalla un informe con los datos del test de velocidad, haya este finalizado, o haya sido cancelado por el usuario
              TDialogServiceAsync.MessageDialog('Test finalizado'#10+
                                           'Test utilizado: '+ComboEdit3.Text+#10+

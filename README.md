@@ -1,5 +1,6 @@
 # BASpeed Universal Edition v14
-Repositorio del código fuente de BASpeed v14 Universal Edition
+Repositorio del código fuente de BASpeed v14 Universal Edition<br>
+Creado en Delphi 13 Florence<br>
 Creado por el usuario [djnacho - José Ignacio Legido](https://bandaancha.eu/usuarios/djnacho-60320) de [bandaancha.eu](https://bandaancha.eu)<br>
 Última versión: v14.0.925 (31-02-2026)
 

@@ -4,7 +4,8 @@ uses
   System.StartUpCopy,
   FMX.Forms,
   Principal in 'Principal.pas' {Form4},
-  uPingTest in 'uPingTest.pas';
+  uPingTest in 'uPingTest.pas',
+  uTraceRoute in 'uTraceRoute.pas';
 
 {$R *.res}
 

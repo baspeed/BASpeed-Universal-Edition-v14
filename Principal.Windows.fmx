@@ -93,6 +93,7 @@
         Position.Y = 475.000000000000000000
       end
       inherited Button5: TButton
+        Margins.Right = 150.000000000000000000
         TextSettings.Font.StyleExt = {00070000000000000004000000}
       end
       inherited Button2: TButton
@@ -123,6 +124,13 @@
         Size.Width = 392.000000000000000000
         TextSettings.Font.StyleExt = {00070000000000000004000000}
         inherited Image5: TImage
+          MultiResBitmap.Height = 48
+          MultiResBitmap.Width = 48
+        end
+      end
+      inherited Button10: TButton
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+        inherited Image6: TImage
           MultiResBitmap.Height = 48
           MultiResBitmap.Width = 48
         end
@@ -164,6 +172,46 @@
         inherited StringColumn2: TStringColumn
           HeaderSettings.TextSettings.Font.StyleExt = {00070000000000000004000000}
           Size.Width = 120.000000000000000000
+        end
+      end
+    end
+  end
+  inherited Panel5: TPanel
+    inherited Rectangle4: TRectangle
+      inherited Button8: TButton
+        Padding.Left = 10.000000000000000000
+        Padding.Right = 60.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+      end
+      inherited Button9: TButton
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+      end
+      inherited Label14: TLabel
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+      end
+      inherited StringGrid2: TStringGrid
+        TextSettings.Font.Size = 11.000000000000000000
+        Viewport.Width = 394.000000000000000000
+        Viewport.Height = 390.000000000000000000
+        inherited StringColumn3: TStringColumn
+          HeaderSettings.TextSettings.Font.StyleExt = {00070000000000000004000000}
+          Size.Width = 40.000000000000000000
+        end
+        inherited StringColumn4: TStringColumn
+          HeaderSettings.TextSettings.Font.StyleExt = {00070000000000000004000000}
+          Size.Width = 190.000000000000000000
+        end
+        inherited StringColumn5: TStringColumn
+          HeaderSettings.TextSettings.Font.StyleExt = {00070000000000000004000000}
+          Size.Width = 45.000000000000000000
+        end
+        inherited StringColumn6: TStringColumn
+          HeaderSettings.TextSettings.Font.StyleExt = {00070000000000000004000000}
+          Size.Width = 45.000000000000000000
+        end
+        inherited StringColumn7: TStringColumn
+          HeaderSettings.TextSettings.Font.StyleExt = {00070000000000000004000000}
+          Size.Width = 45.000000000000000000
         end
       end
     end

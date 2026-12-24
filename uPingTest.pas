@@ -45,8 +45,8 @@ unit uPingTest; // Nombre de la unidad: debe coincidir con el nombre del fichero
       end;
     FPing.Start('8.8.8.8', 10);
 
-    Unidad creada por José Ignacio Legido (djnacho de bandaancha.eu) con ayuda de la IA Claude (de Antrophic)
-    Deputada y optimizada por José Ignacio Legido (djnacho de bandaancha.eu) con la ayuda de la IA Claude (de Antrophic)
+    Unidad creada por Jos  Ignacio Legido (djnacho de bandaancha.eu) con ayuda de la IA Claude (de Antrophic)
+    Deputada y optimizada por Jos  Ignacio Legido (djnacho de bandaancha.eu) con la ayuda de la IA Claude (de Antrophic) y Delphi 13 Florence
 }
 
 {$IF DEFINED(LINUX) OR DEFINED(MACOS) OR DEFINED(ANDROID)} // Si la plataforma es de tipo POSIX (Linux, macOS o Android)...

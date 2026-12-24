@@ -313,11 +313,11 @@
         <DCC_RangeChecking>true</DCC_RangeChecking>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Android)'!=''">
-        <VerInfo_Build>7</VerInfo_Build>
+        <VerInfo_Build>8</VerInfo_Build>
         <VerInfo_MajorVer>2026</VerInfo_MajorVer>
         <VerInfo_MinorVer>2</VerInfo_MinorVer>
         <VerInfo_Release>22</VerInfo_Release>
-        <VerInfo_Keys>package=com.djnacho.baspeed;label=$(MSBuildProjectName);versionCode=7;versionName=14.0.951;persistent=False;restoreAnyVersion=False;installLocation=auto;largeHeap=False;theme=TitleBar;hardwareAccelerated=true;apiKey=;minSdkVersion=23;targetSdkVersion=36;FileVersion=2026.2.22.26;LastCompiledTime=2026/02/22 18:25:59</VerInfo_Keys>
+        <VerInfo_Keys>package=com.djnacho.baspeed;label=$(MSBuildProjectName);versionCode=8;versionName=14.2.3178;persistent=False;restoreAnyVersion=False;installLocation=auto;largeHeap=False;theme=TitleBar;hardwareAccelerated=true;apiKey=;minSdkVersion=23;targetSdkVersion=36;FileVersion=2026.2.22.26;LastCompiledTime=2026/02/22 18:25:59</VerInfo_Keys>
         <IncludeAndroid_NotificationAccentColor>false</IncludeAndroid_NotificationAccentColor>
         <Android_NotificationAccentColor>#000000</Android_NotificationAccentColor>
         <PF_KeyStoreDebug>C:\KeyStore\baspeed.keystore</PF_KeyStoreDebug>
@@ -347,11 +347,11 @@
         <PF_AliasKey>baspeed</PF_AliasKey>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Android64)'!=''">
-        <VerInfo_Build>7</VerInfo_Build>
+        <VerInfo_Build>8</VerInfo_Build>
         <VerInfo_MajorVer>2026</VerInfo_MajorVer>
         <VerInfo_MinorVer>2</VerInfo_MinorVer>
         <VerInfo_Release>22</VerInfo_Release>
-        <VerInfo_Keys>package=com.djnacho.baspeed;label=$(MSBuildProjectName);versionCode=7;versionName=14.0.2248;persistent=False;restoreAnyVersion=False;installLocation=auto;largeHeap=False;theme=TitleBar;hardwareAccelerated=true;apiKey=;minSdkVersion=23;targetSdkVersion=36;FileVersion=2026.2.22.26;LastCompiledTime=2026/02/22 18:25:45</VerInfo_Keys>
+        <VerInfo_Keys>package=com.djnacho.baspeed;label=$(MSBuildProjectName);versionCode=8;versionName=14.2.3178;persistent=False;restoreAnyVersion=False;installLocation=auto;largeHeap=False;theme=TitleBar;hardwareAccelerated=true;apiKey=;minSdkVersion=23;targetSdkVersion=36;FileVersion=2026.2.22.26;LastCompiledTime=2026/02/22 18:25:45</VerInfo_Keys>
         <AUP_ACCESS_COARSE_LOCATION>false</AUP_ACCESS_COARSE_LOCATION>
         <AUP_ACCESS_FINE_LOCATION>false</AUP_ACCESS_FINE_LOCATION>
         <AUP_CALL_PHONE>false</AUP_CALL_PHONE>
@@ -406,36 +406,40 @@
         <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_OSX64)'!=''">
-        <VerInfo_Build>2248</VerInfo_Build>
+        <VerInfo_Build>3178</VerInfo_Build>
         <VerInfo_MajorVer>14</VerInfo_MajorVer>
         <VerInfo_Release>20</VerInfo_Release>
-        <VerInfo_Keys>CFBundleName=$(MSBuildProjectName);CFBundleDisplayName=$(MSBuildProjectName);CFBundleIdentifier=$(MSBuildProjectName);CFBundleVersion=14.0.2248;CFBundleShortVersionString=14.0.0.0;CFBundlePackageType=APPL;CFBundleSignature=????;CFBundleAllowMixedLocalizations=YES;CFBundleExecutable=$(MSBuildProjectName);NSHighResolutionCapable=true;LSApplicationCategoryType=public.app-category.utilities;NSLocationUsageDescription=The reason for accessing the location information of the user;NSContactsUsageDescription=The reason for accessing the contacts;NSCalendarsUsageDescription=The reason for accessing the calendar data;NSRemindersUsageDescription=The reason for accessing the reminders;NSCameraUsageDescription=The reason for accessing the camera;NSMicrophoneUsageDescription=The reason for accessing the microphone;NSMotionUsageDescription=The reason for accessing the accelerometer;NSDesktopFolderUsageDescription=The reason for accessing the Desktop folder;NSDocumentsFolderUsageDescription=The reason for accessing the Documents folder;NSDownloadsFolderUsageDescription=The reason for accessing the Downloads folder;NSNetworkVolumesUsageDescription=The reason for accessing files on a network volume;NSRemovableVolumesUsageDescription=The reason for accessing files on a removable volume;NSSpeechRecognitionUsageDescription=The reason for requesting to send user data to Apple&apos;s speech recognition servers;ITSAppUsesNonExemptEncryption=false;NSBluetoothAlwaysUsageDescription=The reason for accessing the Bluetooth interface;FileVersion=2025.11.18.926;LastCompiledTime=2025/11/18 18:19:18;FileVersion=2025.11.18.926;LastCompiledTime=2025/11/18 18:25:37;FileVersion=2025.11.18.926;LastCompiledTime=2025/11/18 18:30:51;FileVersion=2025.12.27.926;LastCompiledTime=2025/12/27 21:51:37;FileVersion=2025.12.27.926;LastCompiledTime=2025/12/27 22:31:33;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 16:52:10;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 16:53:00;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 20:19:27;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 20:20:06;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 22:02:04;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 22:09:39;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 22:10:13;FileVersion=2025.12.31.926;LastCompiledTime=2025/12/31 22:47:04;FileVersion=2025.12.31.926;LastCompiledTime=2025/12/31 23:06:41;FileVersion=2025.12.31.926;LastCompiledTime=2025/12/31 23:14:37;FileVersion=2025.12.31.926;LastCompiledTime=2025/12/31 23:18:42;FileVersion=2026.2.14.926;LastCompiledTime=2026/02/14 19:10:41;FileVersion=2026.2.14.926;LastCompiledTime=2026/02/14 19:33:15;FileVersion=2026.2.20.926;LastCompiledTime=2026/02/20 19:27:03;FileVersion=2026.2.20.926;LastCompiledTime=2026/02/20 19:29:56;FileVersion=2026.2.20.926;LastCompiledTime=2026/02/20 19:33:26;FileVersion=2026.2.20.926;LastCompiledTime=2026/02/20 19:37:26;FileVersion=2026.2.20.926;LastCompiledTime=2026/02/20 19:37:27;FileVersion=2026.2.20.926;LastCompiledTime=2026/02/20 19:37:36</VerInfo_Keys>
+        <VerInfo_Keys>CFBundleName=$(MSBuildProjectName);CFBundleDisplayName=$(MSBuildProjectName);CFBundleIdentifier=$(MSBuildProjectName);CFBundleVersion=14.2.3178;CFBundleShortVersionString=14.0.0.0;CFBundlePackageType=APPL;CFBundleSignature=????;CFBundleAllowMixedLocalizations=YES;CFBundleExecutable=$(MSBuildProjectName);NSHighResolutionCapable=true;LSApplicationCategoryType=public.app-category.utilities;NSLocationUsageDescription=The reason for accessing the location information of the user;NSContactsUsageDescription=The reason for accessing the contacts;NSCalendarsUsageDescription=The reason for accessing the calendar data;NSRemindersUsageDescription=The reason for accessing the reminders;NSCameraUsageDescription=The reason for accessing the camera;NSMicrophoneUsageDescription=The reason for accessing the microphone;NSMotionUsageDescription=The reason for accessing the accelerometer;NSDesktopFolderUsageDescription=The reason for accessing the Desktop folder;NSDocumentsFolderUsageDescription=The reason for accessing the Documents folder;NSDownloadsFolderUsageDescription=The reason for accessing the Downloads folder;NSNetworkVolumesUsageDescription=The reason for accessing files on a network volume;NSRemovableVolumesUsageDescription=The reason for accessing files on a removable volume;NSSpeechRecognitionUsageDescription=The reason for requesting to send user data to Apple&apos;s speech recognition servers;ITSAppUsesNonExemptEncryption=false;NSBluetoothAlwaysUsageDescription=The reason for accessing the Bluetooth interface;FileVersion=2025.11.18.926;LastCompiledTime=2025/11/18 18:19:18;FileVersion=2025.11.18.926;LastCompiledTime=2025/11/18 18:25:37;FileVersion=2025.11.18.926;LastCompiledTime=2025/11/18 18:30:51;FileVersion=2025.12.27.926;LastCompiledTime=2025/12/27 21:51:37;FileVersion=2025.12.27.926;LastCompiledTime=2025/12/27 22:31:33;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 16:52:10;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 16:53:00;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 20:19:27;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 20:20:06;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 22:02:04;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 22:09:39;FileVersion=2025.12.28.926;LastCompiledTime=2025/12/28 22:10:13;FileVersion=2025.12.31.926;LastCompiledTime=2025/12/31 22:47:04;FileVersion=2025.12.31.926;LastCompiledTime=2025/12/31 23:06:41;FileVersion=2025.12.31.926;LastCompiledTime=2025/12/31 23:14:37;FileVersion=2025.12.31.926;LastCompiledTime=2025/12/31 23:18:42;FileVersion=2026.2.14.926;LastCompiledTime=2026/02/14 19:10:41;FileVersion=2026.2.14.926;LastCompiledTime=2026/02/14 19:33:15;FileVersion=2026.2.20.926;LastCompiledTime=2026/02/20 19:27:03;FileVersion=2026.2.20.926;LastCompiledTime=2026/02/20 19:29:56;FileVersion=2026.2.20.926;LastCompiledTime=2026/02/20 19:33:26;FileVersion=2026.2.20.926;LastCompiledTime=2026/02/20 19:37:26;FileVersion=2026.2.20.926;LastCompiledTime=2026/02/20 19:37:27;FileVersion=2026.2.20.926;LastCompiledTime=2026/02/20 19:37:36</VerInfo_Keys>
         <Debugger_Launcher>/usr/X11/bin/xterm -e &quot;%debuggee%&quot;</Debugger_Launcher>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <Manifest_File>(None)</Manifest_File>
         <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
         <Icns_MainIcns>BASpeed_Icns.icns</Icns_MainIcns>
+        <VerInfo_MinorVer>2</VerInfo_MinorVer>
+        <EL_OutgoingNetwork>true</EL_OutgoingNetwork>
+        <EL_IncomingNetwork>true</EL_IncomingNetwork>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Win32)'!=''">
         <DCC_RemoteDebug>false</DCC_RemoteDebug>
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
-        <VerInfo_Build>913</VerInfo_Build>
+        <VerInfo_Build>3179</VerInfo_Build>
         <VerInfo_MajorVer>14</VerInfo_MajorVer>
-        <VerInfo_Keys>CompanyName=BASpeed Software;FileDescription=$(MSBuildProjectName);FileVersion=14.0.0.913;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=14.0.0.0;Comments=;LastCompiledTime=2026/02/22 18:19:49</VerInfo_Keys>
+        <VerInfo_Keys>CompanyName=BASpeed Software;FileDescription=$(MSBuildProjectName);FileVersion=14.2.0.3179;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=14.0.0.0;Comments=;LastCompiledTime=2026/02/22 18:19:49</VerInfo_Keys>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_AutoIncVersion>true</VerInfo_AutoIncVersion>
         <VerInfo_Locale>1033</VerInfo_Locale>
         <Icon_MainIcon>Imagenes\Speed.ico</Icon_MainIcon>
+        <VerInfo_MinorVer>2</VerInfo_MinorVer>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Win64)'!=''">
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
-        <VerInfo_Build>1249</VerInfo_Build>
+        <VerInfo_Build>3178</VerInfo_Build>
         <VerInfo_MajorVer>14</VerInfo_MajorVer>
-        <VerInfo_Keys>CompanyName=BASpeed Software;FileDescription=$(MSBuildProjectName);FileVersion=14.1.0.1249;InternalName=Test de velocidad de BASpeed;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=14.0.0.0;Comments=;LastCompiledTime=2026/02/24 11:20:41</VerInfo_Keys>
+        <VerInfo_Keys>CompanyName=BASpeed Software;FileDescription=$(MSBuildProjectName);FileVersion=14.2.0.3178;InternalName=Test de velocidad de BASpeed;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=14.0.0.0;Comments=;LastCompiledTime=2026/02/24 11:20:41</VerInfo_Keys>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_Locale>3082</VerInfo_Locale>
         <Icon_MainIcon>Imagenes\Speed.ico</Icon_MainIcon>
-        <VerInfo_MinorVer>1</VerInfo_MinorVer>
+        <VerInfo_MinorVer>2</VerInfo_MinorVer>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2)'!=''">
         <DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
@@ -522,6 +526,7 @@
             <FormType>fmx</FormType>
         </DCCReference>
         <DCCReference Include="uPingTest.pas"/>
+        <DCCReference Include="uTraceRoute.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

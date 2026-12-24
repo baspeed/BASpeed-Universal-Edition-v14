@@ -7,14 +7,16 @@
 // - Colaboradores:                                                 -
 // - Usuario MaXiMu de bandaancha.eu (Carlos Estrague)              -
 // -                                                                -
-// - Fecha del proyecto: 28-12-2025 / 22:07                         -
-// - Fecha versión actual: 16-12-2026 / 01:09                       -
+// - Fecha de inicio del proyecto: 28-12-2025 / 22:07               -
+// - Fecha versión actual: 23-12-2026 / 21:32                       -
 // -                                                                -
 // - Creado para la comunidad de usuarios de bandaancha.eu y para   -
 // - toda la comunidad de internet en general                       -
 // -                                                                -
 // - Creado usando Delphi 13 Florence                               -
 // - Código fuente de libre disposición para todo el mundo          -
+// - Partes del código fuente (UPingTest.pas y uTraceRoute.pas)     -
+// - creadas con ayuda de la IA Claude (de Antrophic)               -
 // ------------------------------------------------------------------
 
 
@@ -34,7 +36,7 @@ uses
   FMX.DialogService.Async, FMX.ImgList, System.ImageList, FMX.Controls,
   FMX.Platform, IdFTP, IdExplicitTLSClientServerBase, IdBaseComponent,
   IdFTPCommon, System.Rtti, FMX.Grid.Style, FMX.Grid, FMX.ScrollBox,
-  System.Threading, uPingTest;
+  System.Threading, uPingTest, uTraceRoute;
 
 // Ventana principal de la aplicación
 
@@ -94,7 +96,23 @@ type
     NumberBox3: TNumberBox;                     // Control numérico que indica el número de pings al test de ping
     StringGrid1: TStringGrid;                   // Tabla de strings para mostrar los datos del test de ping
     StringColumn1: TStringColumn;               // Primera columna de la tabla del test de ping (IP del servidor)
-    StringColumn2: TStringColumn;               // Segunda columna de la tabla del test de ping (milisegundos del ping)
+    StringColumn2: TStringColumn;               // Segunda columna de la tabla del test de ping (Ping en milisgundos)
+    Panel5: TPanel;                             // Panel para el test de tracert
+    Rectangle4: TRectangle;                     // Rectángulo que contiene todos los controles del panel del test de tracert
+    Button8: TButton;                           // Botón de comenzar test de tracert
+    Glyph5: TGlyph;                             // Imagen del botón comenzar test de tracert
+    Button9: TButton;                           // Botón atrás del test de tracert
+    Glyph6: TGlyph;                             // Imagen del botón atrás del test de tracert
+    Edit2: TEdit;                               // Campo para introducir el servidor en el test de tracert
+    Label14: TLabel;                            // Texto para identificar el campo del servidor
+    StringGrid2: TStringGrid;                   // Tabla de datos de tracert
+    StringColumn3: TStringColumn;               // Columna de número de salto
+    StringColumn4: TStringColumn;               // Columna de dirección ip
+    StringColumn5: TStringColumn;               // Columna de ping nº1
+    StringColumn6: TStringColumn;               // Columna de ping nº2
+    StringColumn7: TStringColumn;               // Columna de ping nº3
+    Button10: TButton;                          // Botón de test de tracert en la pantalla principal de la app
+    Image6: TImage;               // Segunda columna de la tabla del test de ping (milisegundos del ping)
     procedure FormCreate(Sender: TObject);      // Rutina que se ejecuta antes de mostrar la ventana principal de la aplicación
     procedure Button1Click(Sender: TObject);    // Rutina que se ejecuta al pulsar el botón de aceptar los parámetros de la conexión del usuario
     procedure Button5Click(Sender: TObject);    // Rutina que se ejecuta al pulsar el botón de Comenzar / Cancelar el test de velocidad
@@ -104,8 +122,12 @@ type
     procedure Button4Click(Sender: TObject);
     procedure Button7Click(Sender: TObject);
     procedure Button6Click(Sender: TObject);
+    procedure Button9Click(Sender: TObject);
+    procedure Button10Click(Sender: TObject);
+    procedure Button8Click(Sender: TObject);
   private
     { Private declarations }
+    FToken: TTraceCancelToken;
   public
     { Public declarations }
   end;
@@ -221,7 +243,7 @@ begin
      Velocidad:=0;          // Se establece la velocidad a 0 al inicio del test
      Download:=TIdHTTP.Create; // Crea el objeto que permite acceder al protocolo HTTP
      // Se establece un agente de usuario (User Agent) estándar para evitar que determinados servidores bloqueen el test con el User Agent estándar que usan los componentes Indy
-     Download.Request.UserAgent:='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0';
+     Download.Request.UserAgent:='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36';
      Download.OnWork:=CalculaDatos; // Se establece la rutina que se ejecuta cada vez que se llene el buffer de datos
      Memoria:=TMemoryStream.Create; // Crea el buffer de memoria para el hilo de ejecución
      Memoria.SetSize(TAMBUFFER);    // Establece el tamaño de buffer de memoria al valor establecido en TAMBUFFER
@@ -280,6 +302,12 @@ end;
 
 // Rutina que se ejecuta al pulsar el botón de aceptar los datos de conexión del usuario.
 
+procedure TForm4.Button10Click(Sender: TObject);
+begin
+     Panel5.Visible:=True;
+     Panel3.Visible:=False;
+end;
+
 procedure TForm4.Button1Click(Sender: TObject);
 
 var
@@ -311,7 +339,7 @@ var
 
 begin
      case ComboEdit3.ItemIndex of
-          0..6: begin
+          0..7: begin
                      // Primero se comprueba si hay algún test de velocidad activo. Para ello se comprueba si alguna de las variables de la matriz del test
                      // de velocidad tiene asignada una zona de memoria (lo cual indica que ese hilo en concreto está activo). Si hay alguno activo se desconecta
                      // cualquier transferencia y se termina el hilo de ejecución (se cancela el test de velocidad)
@@ -359,7 +387,7 @@ begin
         begin
              if (Edit1.Text<>'') then    // Si la dirección del servidor o la IP no está vacia
                 begin
-                     Button6.Text:='Cancelar Test';    // Cambia el texto del botón de comenzar test
+                     Button6.Text:='         Cancelar Test';    // Cambia el texto del botón de comenzar test
                      Glyph3.ImageIndex:=1;             // Cambia la imagen del botón de comenzar test
                 end;
              contador:=0;                      // Inicializa el contador de filas
@@ -382,16 +410,106 @@ begin
      Panel3.Visible:=True;
 end;
 
+procedure TForm4.Button8Click(Sender: TObject);
+
+var
+   fila,columna: integer; // Contador de filas y columnas de la tabla del test de tracert
+
+begin
+     If Assigned(FToken) then         // Si está asignado el token (test en ejecución)
+        begin
+             Button8.Text:='         Comenzar Test';       // Reestablece el texto del botón comenzar test
+             Glyph5.ImageIndex:=4;                         // Reestablece la imagen del botón
+             FToken.Cancel;                                // Cancela el test
+        end
+     else
+         begin
+              If (Edit2.Text='') then                      // Comprueba que el campo de dirección del servidor no esté vacio
+                 // Muestra un mensaje si el campo de direccción del servidor está vacio
+                 TDialogServiceAsync.MessageDialog('Hay que introducir un nombre de servidor o una IP válida'
+                           ,TMsgDlgType.mtInformation,
+                           [TMsgDlgBtn.mbOK],TMsgDlgBtn.mbOK,0)
+              else
+                  begin
+                       // Borra toda la tabla
+                       for fila:=0 to 29 do
+                           for columna := 0 to 4 do
+                               StringGrid2.Cells[columna,fila]:='';
+
+                       // Cambia el botón a cancelar test por si el usuario quiere cancelarlo antes de acabar
+                       Button8.Text:='         Cancelar Test';
+                       Glyph5.ImageIndex:=1;
+
+                       // Crea un token de ejecución del test
+                       FToken := TTraceCancelToken.Create;     // Un token nuevo por cada traza
+                       var Tok := FToken;                      // Copia local para el hilo
+                       // Ejecuta la tarea del test de velocidad en paralelo al hilo del programa principal
+                       TTask.Run(
+                                 procedure
+                                 begin
+                                      try
+                                         // Ejecuta la rutina del test de tracert al servidor indicado, con un máximo de 30 saltos,3 pings por salto, y un
+                                         // timeout de 2000 milisegundos de espera, sin resolución de nombres inversa
+                                         TraceRoute(Edit2.Text, 30, 3, 2000, False,
+                                         // Esta rutina es la que muestra en la tabla los datos del test
+                                         procedure (const Hop: TTraceHop; var Cancel: Boolean)
+                                                   begin
+                                                        // Sincroniza el hilo del test con los controles de la ventana de la app
+                                                        TThread.Queue(nil,
+                                                        procedure
+                                                                 begin
+                                                                      StringGrid2.Cells[0,Hop.TTL-1]:=Hop.TTL.ToString;                     // Muestra número de salto
+                                                                      StringGrid2.Cells[1,Hop.TTL-1]:=Hop.Address;                          // Muestra dirección IP
+                                                                      case Round(Hop.RTT[0]) of
+                                                                           -1: StringGrid2.Cells[2,Hop.TTL-1]:='*';                         // Muestra * si hay timeout o innacesible
+                                                                      else
+                                                                          StringGrid2.Cells[2,Hop.TTL-1]:=Round(Hop.RTT[0]).ToString+'ms';  // Muestra el ping en milisegundos
+                                                                      end;
+                                                                      case Round(Hop.RTT[1]) of
+                                                                           -1: StringGrid2.Cells[3,Hop.TTL-1]:='*';                         // Muestra * si hay timeout o innacesible
+                                                                      else
+                                                                          StringGrid2.Cells[3,Hop.TTL-1]:=Round(Hop.RTT[1]).ToString+'ms';  // Muestra el ping en milisegundos
+                                                                      end;
+                                                                      case Round(Hop.RTT[2]) of
+                                                                           -1: StringGrid2.Cells[4,Hop.TTL-1]:='*';                         // Muestra * si hay timeout o innacesible
+                                                                      else
+                                                                          StringGrid2.Cells[4,Hop.TTL-1]:=Round(Hop.RTT[2]).ToString+'ms';  // Muestra el ping en milisegundos
+                                                                      end;
+
+                                                                 end);
+                                                   end,Tok);                           // Token como último parámetro
+                                      finally
+                                             // Al acabar el test pon todos los valores del test al estado inicial
+                                             TThread.Queue(nil,
+                                             procedure
+                                                      begin
+                                                           FToken.Free;                  // Se libera al terminar el hilo
+                                                           FToken :=nil;
+                                                           Button8.Text:='         Comenzar Test';    // Cambia el texto del botón comenzar test a su estado original
+                                                           Glyph5.ImageIndex:=4;                      // Cambia la imagen del botón por la original
+                                                      end);
+                                      end;
+                                 end);
+                  end;
+         end;
+end;
+
+procedure TForm4.Button9Click(Sender: TObject);
+begin
+     Panel5.Visible:=False;           // Test de tracert oculto
+     Panel3.visible:=True;            // Pantalla principal visible
+end;
+
 procedure TForm4.Button2Click(Sender: TObject);
 begin
-     Panel2.Visible:=False;
-     Panel3.Visible:=True;
+     Panel2.Visible:=False;           // Test de velocidad oculto
+     Panel3.Visible:=True;            // Pantalla principal visible
 end;
 
 procedure TForm4.Button3Click(Sender: TObject);
 begin
-  Panel3.Visible:=False;
-  Panel2.Visible:=True;
+  Panel3.Visible:=False;              // Pantalla principal oculta
+  Panel2.Visible:=True;               // Test de velocidad visible
 end;
 
 procedure TForm4.Button4Click(Sender: TObject);
@@ -412,10 +530,10 @@ var
 begin
       ruta:=GetConfigPath;        // Ruta al archivo de configuración de BASpeed
       {$IFDEF LINUX}
-      version:='14.0.2248';      // Obtiene la version interna del programa del ejecutable (En Linux hay que especificar literalmente el número de versión, el numero de revisión y la build)
+      version:='14.2.3178';      // Obtiene la version interna del programa del ejecutable (En Linux hay que especificar literalmente el número de versión, el numero de revisión y la build)
       {$ENDIF}
       {$IFDEF MSWINDOWS}
-      version:=GetAppVersion+'.2248'; // Obtiene la version interna del programa del ejecutable (En Windows la build hay que especificarla literalmente)
+      version:=GetAppVersion+'.3178'; // Obtiene la version interna del programa del ejecutable (En Windows la build hay que especificarla literalmente)
       {$ENDIF}
       {$IFDEF MACOS}
       version:=GetAppVersion;     // Obtiene la version interna del programa del ejecutable (Mac OS X)
@@ -448,13 +566,15 @@ begin
              Panel2.Visible:=False;                             // El panel 2 (test de velocidad) se oculta
              Panel3.Visible:=True;                              // El panel 3 (pantalla principal de la aplicación) se hace visible
              Panel4.Visible:=False;                             // El panel 4 (test de ping) se oculta
+             Panel5.Visible:=False;                             // El panel 5 (test de tracert) se oculta
         end
      else
          begin
               Panel1.Visible:=True;                             // El panel de opciones se hace visible
               Panel2.Visible:=False;                            // El panel 2 (test de velocidad)se hace oculta
               Panel3.Visible:=False;                            // El panel 3 (pantalla principal de la aplicación) se oculta
-              Panel3.Visible:=False;                            // El panel 4 (test de ping) se oculta
+              Panel4.Visible:=False;                            // El panel 4 (test de ping) se oculta
+              Panel5.Visible:=False;                            // El panel 5 (test de tracert) se oculta
          end;
      Ping:=TPingTester.Create;                                  // Crea el objeto que permite test de pings
      Ping.OnReply:=procedure(const R:TPingReply)                // Define lo que ocurre cada vez que se realiza un ping a un servidor
@@ -492,13 +612,32 @@ begin
                            'Tiempo de ping medio: '+Round(S.AvgMs).ToString+' ms'+#10+
                            'Tiempo de ping máximo: '+Round(S.MaxMs).ToString+' ms',TMsgDlgType.mtInformation,
                            [TMsgDlgBtn.mbOK],TMsgDlgBtn.mbOK,0);
-                           Button6.Text:='Comenzar Test'; // Cambia texto del botón comenzar test
+                           Button6.Text:='         Comenzar Test'; // Cambia texto del botón comenzar test
                            Glyph3.ImageIndex:=3;          // Cambia imagen del botón comenzar test
                       end;
-     StringColumn1.Width:=StringGrid1.Width-120;          // Establece el ancho de la primera columna del test de ping
-     StringColumn2.Width:=StringGrid1.Width-StringColumn1.Width-25; // Establece el ancho de la segunda columna del test de ping
+
+     {$IF DEFINED(ANDROID)}
+     // Las siguientes lineas se disponen de esta forma únicamente en android ya que Android no sigue las métricas estándar sino las suyas
+     // propias, por lo que hay que decirle claramente las dimensiones de determinados controles, para que aparezcan correctamente en pantalla
+
+     StringGrid1.Width:=Form4.Width-20;                                // Ancho de la tabla del test de ping
+     StringColumn1.Width:=StringGrid1.Width-160;                       // Ancho de la columna de la direccion IP (test de ping)
+     StringColumn2.Width:=100;                                         // Ancho de la columna del ping (test de ping)
+     StringGrid2.Width:=Form4.Width-20;                                // Ancho de la tabla del test de tracert
+     StringColumn3.Width:=40;                                          // Ancho de la columna del número de salto
+     StringColumn4.Width:=StringGrid1.Width-stringcolumn3.Width-215;   // Ancho de la columna de la dirección IP (test de tracert)
+     StringColumn5.Width:=50;                                          // Ancho de la columna del primer ping (test de tracert)
+     StringColumn6.Width:=50;                                          // Ancho de la columna del segundo ping (test de tracert)
+     StringColumn7.Width:=50;                                          // Ancho de la columna del tercer ping (test de tracert)
+     {$ENDIF}
+     
      Button6.Width:=Form4.Width-180;                                // Establece el ancho del botón comenzar test de ping
      Button7.Width:=Form4.Width-Button6.Width-40;                   // Establece el ancho del botón atrás en el test de ping
+     Button8.Width:=Form4.Width-180;                                // Establece el ancho del botón comenzar test de ping
+     Button9.Width:=Form4.Width-Button6.Width-40;                   // Establece el ancho del botón atrás en el test de ping
+     Button8.Text:='         Comenzar Test';                        // Establece el texto del botón comenzar test de tracert
+     Button5.Width:=Form4.Width-180;                                // Establece el ancho del botón de comenzar test de tracert
+     Button2.Width:=Form4.Width-Button5.Width-40;                   // Establece el ancho del botón de atrás en el test de tracert
 end;
 
 // Rutina que se ejecuta cada 250 milisegundos para mostrar al usuario la información del test de velocidad

@@ -1152,6 +1152,15 @@
             <RemoteCommand/>
             <Overwrite>True</Overwrite>
         </DeployFile>
+        <DeployFile Include="Win64\Debug\ssleay32.dll" Condition="'$(Config)'=='Release'">
+            <RemoteDir>BASpeed\</RemoteDir>
+            <RemoteName>ssleay32.dll</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
         <DeployFile Include="Win64\Debug\libeay32.dll" Condition="'$(Config)'=='Debug'">
             <RemoteDir>BASpeed\</RemoteDir>
             <RemoteName>libeay32.dll</RemoteName>
@@ -1160,6 +1169,25 @@
             <LocalCommand/>
             <RemoteCommand/>
             <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Win64\Debug\libeay32.dll" Condition="'$(Config)'=='Release'">
+            <RemoteDir>BASpeed\</RemoteDir>
+            <RemoteName>libeay32.dll</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Win64\Release\BASpeed.exe" Condition="'$(Config)'=='Release'">
+            <RemoteDir>BASpeed\</RemoteDir>
+            <RemoteName>BASpeed.exe</RemoteName>
+            <DeployClass>ProjectOutput</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+            <Required>True</Required>
         </DeployFile>
     </ItemGroup>
     <ItemGroup Condition="'$(Platform)'=='iOSDevice64'"/>
@@ -1401,6 +1429,16 @@
             <LocalCommand/>
             <RemoteCommand/>
             <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Linux64\Release\BASpeed" Condition="'$(Config)'=='Release'">
+            <RemoteDir>BASpeed\</RemoteDir>
+            <RemoteName>BASpeed</RemoteName>
+            <DeployClass>ProjectOutput</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+            <Required>True</Required>
         </DeployFile>
         <DeployFile Include="Linux64\Debug\BASpeed" Condition="'$(Config)'=='Debug'">
             <RemoteDir>BASpeed\</RemoteDir>

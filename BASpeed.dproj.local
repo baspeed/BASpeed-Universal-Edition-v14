@@ -12,6 +12,11 @@
     <Transaction>2026/12/15 10:49:12.000.024,=C:\Proyectos\BAuE_v14\uTestPing.pas</Transaction>
     <Transaction>2026/12/15 10:50:55.000.424,=C:\Proyectos\BAuE_v14\uPingTest.pas</Transaction>
     <Transaction>2026/12/19 01:50:33.000.202,=C:\Proyectos\BAuE_v14\uTraceRoute.pas</Transaction>
+    <Transaction>2026/12/28 10:50:41.000.220,=C:\Proyectos\BAuE_v14\uICMPLinux.pas</Transaction>
+    <Transaction>2026/12/28 11:04:21.000.971,C:\Proyectos\BAuE_v14\uICMPLinux.pas=</Transaction>
+    <Transaction>2026/12/28 11:04:51.000.131,=C:\Proyectos\BAuE_v14\uICMPLinux.pas</Transaction>
+    <Transaction>2026/12/28 11:08:40.000.448,C:\Proyectos\BAuE_v14\uICMPLinux.pas=</Transaction>
+    <Transaction>2026/12/29 10:45:02.000.840,=C:\Proyectos\BAuE_v14\uICMPLinux.pas</Transaction>
   </Transactions>
 	<ActiveMobileDevice>
 		<NoProfile Android64="" Android=""/>

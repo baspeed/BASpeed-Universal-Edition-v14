@@ -135,6 +135,13 @@
           MultiResBitmap.Width = 48
         end
       end
+      inherited Button11: TButton
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+        inherited Image7: TImage
+          MultiResBitmap.Height = 48
+          MultiResBitmap.Width = 48
+        end
+      end
     end
     inherited Image4: TImage
       MultiResBitmap.Height = 756
@@ -213,6 +220,17 @@
           HeaderSettings.TextSettings.Font.StyleExt = {00070000000000000004000000}
           Size.Width = 45.000000000000000000
         end
+      end
+    end
+  end
+  inherited Panel6: TPanel
+    inherited Rectangle5: TRectangle
+      inherited Image8: TImage
+        MultiResBitmap.Height = 756
+        MultiResBitmap.Width = 1344
+      end
+      inherited Button12: TButton
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
       end
     end
   end

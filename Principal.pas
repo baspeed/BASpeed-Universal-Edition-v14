@@ -36,7 +36,7 @@ uses
   FMX.DialogService.Async, FMX.ImgList, System.ImageList, FMX.Controls,
   FMX.Platform, IdFTP, IdExplicitTLSClientServerBase, IdBaseComponent,
   IdFTPCommon, System.Rtti, FMX.Grid.Style, FMX.Grid, FMX.ScrollBox,
-  System.Threading, uPingTest, uTraceRoute;
+  System.Threading, uPingTest, uTraceRoute, FMX.DzHTMLText;
 
 // Ventana principal de la aplicación
 
@@ -112,7 +112,15 @@ type
     StringColumn6: TStringColumn;               // Columna de ping nº2
     StringColumn7: TStringColumn;               // Columna de ping nº3
     Button10: TButton;                          // Botón de test de tracert en la pantalla principal de la app
-    Image6: TImage;               // Segunda columna de la tabla del test de ping (milisegundos del ping)
+    Image6: TImage;
+    Button11: TButton;
+    Image7: TImage;
+    Panel6: TPanel;
+    Rectangle5: TRectangle;
+    Image8: TImage;
+    DzHTMLText1: TDzHTMLText;
+    Button12: TButton;
+    Glyph7: TGlyph;               // Segunda columna de la tabla del test de ping (milisegundos del ping)
     procedure FormCreate(Sender: TObject);      // Rutina que se ejecuta antes de mostrar la ventana principal de la aplicación
     procedure Button1Click(Sender: TObject);    // Rutina que se ejecuta al pulsar el botón de aceptar los parámetros de la conexión del usuario
     procedure Button5Click(Sender: TObject);    // Rutina que se ejecuta al pulsar el botón de Comenzar / Cancelar el test de velocidad
@@ -125,6 +133,8 @@ type
     procedure Button9Click(Sender: TObject);
     procedure Button10Click(Sender: TObject);
     procedure Button8Click(Sender: TObject);
+    procedure Button12Click(Sender: TObject);
+    procedure Button11Click(Sender: TObject);
   private
     { Private declarations }
     FToken: TTraceCancelToken;
@@ -306,6 +316,18 @@ procedure TForm4.Button10Click(Sender: TObject);
 begin
      Panel5.Visible:=True;
      Panel3.Visible:=False;
+end;
+
+procedure TForm4.Button11Click(Sender: TObject);
+begin
+     Panel6.Visible:=True;
+     Panel3.Visible:=False;
+end;
+
+procedure TForm4.Button12Click(Sender: TObject);
+begin
+     Panel6.Visible:=False;
+     Panel3.Visible:=True;
 end;
 
 procedure TForm4.Button1Click(Sender: TObject);
@@ -530,10 +552,10 @@ var
 begin
       ruta:=GetConfigPath;        // Ruta al archivo de configuración de BASpeed
       {$IFDEF LINUX}
-      version:='14.2.3178';      // Obtiene la version interna del programa del ejecutable (En Linux hay que especificar literalmente el número de versión, el numero de revisión y la build)
+      version:='14.2.3369';      // Obtiene la version interna del programa del ejecutable (En Linux hay que especificar literalmente el número de versión, el numero de revisión y la build)
       {$ENDIF}
       {$IFDEF MSWINDOWS}
-      version:=GetAppVersion+'.3178'; // Obtiene la version interna del programa del ejecutable (En Windows la build hay que especificarla literalmente)
+      version:=GetAppVersion+'.3369'; // Obtiene la version interna del programa del ejecutable (En Windows la build hay que especificarla literalmente)
       {$ENDIF}
       {$IFDEF MACOS}
       version:=GetAppVersion;     // Obtiene la version interna del programa del ejecutable (Mac OS X)
@@ -567,6 +589,7 @@ begin
              Panel3.Visible:=True;                              // El panel 3 (pantalla principal de la aplicación) se hace visible
              Panel4.Visible:=False;                             // El panel 4 (test de ping) se oculta
              Panel5.Visible:=False;                             // El panel 5 (test de tracert) se oculta
+             Panel6.Visible:=False;                             // El panel 6 (info del programa) se oculta
         end
      else
          begin
@@ -575,6 +598,7 @@ begin
               Panel3.Visible:=False;                            // El panel 3 (pantalla principal de la aplicación) se oculta
               Panel4.Visible:=False;                            // El panel 4 (test de ping) se oculta
               Panel5.Visible:=False;                            // El panel 5 (test de tracert) se oculta
+              Panel6.Visible:=False;                            // El panel 6 (info del programa) se oculta
          end;
      Ping:=TPingTester.Create;                                  // Crea el objeto que permite test de pings
      Ping.OnReply:=procedure(const R:TPingReply)                // Define lo que ocurre cada vez que se realiza un ping a un servidor

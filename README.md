@@ -10,4 +10,5 @@ Usuario [MaXiMu - Carlos Estrague](https://bandaancha.eu/usuarios/maximu-47347) 
 [Visulabo](https://github.com/Remi1945/visulabo) Set de componentes de visualización de datos para delphi FMX
 
 
-<img width="414" height="640" alt="BASpeed v14 14-02-2026" src="https://github.com/user-attachments/assets/575909d5-0e30-49b5-8c23-a8d5431edd11" />
+<img width="414" height="640" alt="Captura de pantalla BASpeed9" src="https://github.com/user-attachments/assets/c25091d7-a106-4622-883a-746656c1a052" />
+

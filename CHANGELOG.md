@@ -1,3 +1,12 @@
+# Cambios realizados en la versión 14.2.3369
+- Versión final de la app con los tres tests ya incluidos y completamente funcionales (test de velocidad, test de ping y test de tracert)
+- Incluida la info de la app dentro de la propia app (como botón debajo de los botones de los tests)
+- En Linux hay que seguir usando la linea de código `sudo sysctl -w net.ipv4.ping_group_range="0 2147483647"` para que pueda ejecutarse el test de ping (debido a las restricciones en Linux a los paquetes ICMP).
+- Pasamos de release candidate a versión final
+# Cambios realizados en la versión 14.2.3178
+- Versión candidata 1 a versión release (Candidate Version 1)
+- Se ha añadido el test de tracert usando la IA de Claude para poder hacer funcionar el test en todos los sistemas (usado sistema de sondas ICMP en todos los sistemas, en vez de UDP en Linux, ya que da muchos problemas). Se necesita dar permiso al sistema en Linux para paquetes ICMP (utilizar comando sudo sysctl -w net.ipv4.ping_group_range="0 2147483647")
+- Se han corregido fallos de visualización en todos los sistemas
 # Cambios realizados en la versión 14.0.2248
 - Se ha cambiado la ventana principal de la app y ahora muestra el logotipo de la app junto con los módulos que se han desarrollado para ella (de momento el test de velocidad y como novedad, el test de ping que por fin, funciona en todas las plataformas Win/Linux/Mac y Android).
 - Se ha optimizado y corregido el test de velocidad para eliminar enlaces a archivos de descarga inexistentes actualmente, sustituyendo estos por enlaces a archivos activos.
